@@ -1,0 +1,721 @@
+{
+ "network": {
+  "hub": "CVG",
+  "airlines": [
+   "ABX Air",
+   "Kalitta Charters II"
+  ],
+  "gateways": [
+   "ATL",
+   "AUS",
+   "BNA",
+   "BWI",
+   "CID",
+   "DFW",
+   "JFK",
+   "LAX",
+   "MEM",
+   "MHT",
+   "MIA",
+   "MKE",
+   "MSP",
+   "MSY",
+   "ONT",
+   "ORD",
+   "PHL",
+   "PHX",
+   "ROC",
+   "SCK",
+   "SEA",
+   "STL",
+   "TUL"
+  ],
+  "months": "Jan to Sep 2025",
+  "block_time": {
+   "fixed_h": 0.6280660469779932,
+   "h_per_mile": 0.0019342498078567228
+  }
+ },
+ "flown": {
+  "usd_day": 1173844.204566109,
+  "co2_t_day": 2125.6873595988786,
+  "block_h_day": 142.33467023602685,
+  "flights": 11513,
+  "load_factor": 0.54612424791481
+ },
+ "base": {
+  "air_usd": 1355659.0708212121,
+  "mix_usd": 1297453.6209658259,
+  "save_usd": 58205.44985538628,
+  "save_pct": 0.04293516792546326,
+  "co2_save_t": 125.91118553648312,
+  "co2_pct": 0.05129733270616399,
+  "block_h_saved": 13.040421445185416,
+  "truck_mi": 7857.10500409932
+ },
+ "plan_air": [
+  {
+   "kind": "air",
+   "stops": "ATL",
+   "usd_day": 39060,
+   "truck_h": 0.0,
+   "co2_t_day": 70.7
+  },
+  {
+   "kind": "air",
+   "stops": "BWI",
+   "usd_day": 32865,
+   "truck_h": 0.0,
+   "co2_t_day": 59.5
+  },
+  {
+   "kind": "air",
+   "stops": "DFW",
+   "usd_day": 78517,
+   "truck_h": 0.0,
+   "co2_t_day": 142.3
+  },
+  {
+   "kind": "air",
+   "stops": "JFK",
+   "usd_day": 83180,
+   "truck_h": 0.0,
+   "co2_t_day": 150.7
+  },
+  {
+   "kind": "air",
+   "stops": "LAX",
+   "usd_day": 189560,
+   "truck_h": 0.0,
+   "co2_t_day": 343.3
+  },
+  {
+   "kind": "air",
+   "stops": "MHT",
+   "usd_day": 61223,
+   "truck_h": 0.0,
+   "co2_t_day": 110.9
+  },
+  {
+   "kind": "air",
+   "stops": "MIA",
+   "usd_day": 214476,
+   "truck_h": 0.0,
+   "co2_t_day": 388.5
+  },
+  {
+   "kind": "air",
+   "stops": "MKE",
+   "usd_day": 13232,
+   "truck_h": 0.0,
+   "co2_t_day": 23.9
+  },
+  {
+   "kind": "air",
+   "stops": "ORD",
+   "usd_day": 31823,
+   "truck_h": 0.0,
+   "co2_t_day": 57.6
+  },
+  {
+   "kind": "air",
+   "stops": "PHL",
+   "usd_day": 21752,
+   "truck_h": 0.0,
+   "co2_t_day": 39.3
+  },
+  {
+   "kind": "air",
+   "stops": "PHX",
+   "usd_day": 127602,
+   "truck_h": 0.0,
+   "co2_t_day": 231.1
+  },
+  {
+   "kind": "air",
+   "stops": "ROC",
+   "usd_day": 20894,
+   "truck_h": 0.0,
+   "co2_t_day": 37.7
+  },
+  {
+   "kind": "air",
+   "stops": "SEA",
+   "usd_day": 100139,
+   "truck_h": 0.0,
+   "co2_t_day": 181.3
+  },
+  {
+   "kind": "air",
+   "stops": "STL",
+   "usd_day": 15375,
+   "truck_h": 0.0,
+   "co2_t_day": 27.8
+  },
+  {
+   "kind": "air",
+   "stops": "TUL",
+   "usd_day": 23573,
+   "truck_h": 0.0,
+   "co2_t_day": 42.6
+  },
+  {
+   "kind": "air2",
+   "stops": "AUS MEM",
+   "usd_day": 58236,
+   "truck_h": 0.0,
+   "co2_t_day": 105.5
+  },
+  {
+   "kind": "air2",
+   "stops": "MSY BNA",
+   "usd_day": 25909,
+   "truck_h": 0.0,
+   "co2_t_day": 46.7
+  },
+  {
+   "kind": "air2",
+   "stops": "CID MSP",
+   "usd_day": 48801,
+   "truck_h": 0.0,
+   "co2_t_day": 88.4
+  },
+  {
+   "kind": "air2",
+   "stops": "ONT SCK",
+   "usd_day": 169441,
+   "truck_h": 0.0,
+   "co2_t_day": 306.9
+  }
+ ],
+ "plan_mix": [
+  {
+   "kind": "air",
+   "stops": "ATL",
+   "usd_day": 39060,
+   "truck_h": 0.0,
+   "co2_t_day": 70.7
+  },
+  {
+   "kind": "truck",
+   "stops": "BNA",
+   "usd_day": 2416,
+   "truck_h": 5.6,
+   "co2_t_day": 1.6
+  },
+  {
+   "kind": "air",
+   "stops": "BWI",
+   "usd_day": 32865,
+   "truck_h": 0.0,
+   "co2_t_day": 59.5
+  },
+  {
+   "kind": "air",
+   "stops": "DFW",
+   "usd_day": 78517,
+   "truck_h": 0.0,
+   "co2_t_day": 142.3
+  },
+  {
+   "kind": "air",
+   "stops": "LAX",
+   "usd_day": 189560,
+   "truck_h": 0.0,
+   "co2_t_day": 343.3
+  },
+  {
+   "kind": "air",
+   "stops": "MHT",
+   "usd_day": 61223,
+   "truck_h": 0.0,
+   "co2_t_day": 110.9
+  },
+  {
+   "kind": "air",
+   "stops": "MIA",
+   "usd_day": 214476,
+   "truck_h": 0.0,
+   "co2_t_day": 388.5
+  },
+  {
+   "kind": "truck",
+   "stops": "MKE",
+   "usd_day": 3559,
+   "truck_h": 7.3,
+   "co2_t_day": 2.4
+  },
+  {
+   "kind": "air",
+   "stops": "MSY",
+   "usd_day": 19234,
+   "truck_h": 0.0,
+   "co2_t_day": 34.7
+  },
+  {
+   "kind": "truck",
+   "stops": "ORD",
+   "usd_day": 7957,
+   "truck_h": 6.0,
+   "co2_t_day": 5.3
+  },
+  {
+   "kind": "air",
+   "stops": "PHX",
+   "usd_day": 127602,
+   "truck_h": 0.0,
+   "co2_t_day": 231.1
+  },
+  {
+   "kind": "air",
+   "stops": "ROC",
+   "usd_day": 20894,
+   "truck_h": 0.0,
+   "co2_t_day": 37.7
+  },
+  {
+   "kind": "air",
+   "stops": "SEA",
+   "usd_day": 100139,
+   "truck_h": 0.0,
+   "co2_t_day": 181.3
+  },
+  {
+   "kind": "truck",
+   "stops": "STL",
+   "usd_day": 3288,
+   "truck_h": 6.8,
+   "co2_t_day": 2.2
+  },
+  {
+   "kind": "air",
+   "stops": "TUL",
+   "usd_day": 23573,
+   "truck_h": 0.0,
+   "co2_t_day": 42.6
+  },
+  {
+   "kind": "air2",
+   "stops": "AUS MEM",
+   "usd_day": 58236,
+   "truck_h": 0.0,
+   "co2_t_day": 105.5
+  },
+  {
+   "kind": "air2",
+   "stops": "CID MSP",
+   "usd_day": 48801,
+   "truck_h": 0.0,
+   "co2_t_day": 88.4
+  },
+  {
+   "kind": "feeder",
+   "stops": "PHL via JFK",
+   "usd_day": 96613,
+   "truck_h": 2.3,
+   "co2_t_day": 173.8
+  },
+  {
+   "kind": "air2",
+   "stops": "ONT SCK",
+   "usd_day": 169441,
+   "truck_h": 0.0,
+   "co2_t_day": 306.9
+  }
+ ],
+ "lanes": [
+  {
+   "gate": "BNA",
+   "road_miles": 291,
+   "truck_h": 5.6,
+   "flight_h": 1.1,
+   "avg_t_day": 7.9,
+   "trucks": 1.8,
+   "air_usd": 10395,
+   "air_fuel_usd": 4322,
+   "truck_usd": 2416,
+   "co2_air": 18.7,
+   "co2_truck": 1.6
+  },
+  {
+   "gate": "ORD",
+   "road_miles": 313,
+   "truck_h": 6.0,
+   "flight_h": 1.1,
+   "avg_t_day": 41.0,
+   "trucks": 5.4,
+   "air_usd": 31823,
+   "air_fuel_usd": 13287,
+   "truck_usd": 7957,
+   "co2_air": 57.6,
+   "co2_truck": 5.3
+  },
+  {
+   "gate": "STL",
+   "road_miles": 352,
+   "truck_h": 6.8,
+   "flight_h": 1.2,
+   "avg_t_day": 11.8,
+   "trucks": 2.0,
+   "air_usd": 15375,
+   "air_fuel_usd": 6410,
+   "truck_usd": 3288,
+   "co2_air": 27.8,
+   "co2_truck": 2.2
+  },
+  {
+   "gate": "MKE",
+   "road_miles": 381,
+   "truck_h": 7.3,
+   "flight_h": 1.2,
+   "avg_t_day": 11.3,
+   "trucks": 2.0,
+   "air_usd": 13232,
+   "air_fuel_usd": 5507,
+   "truck_usd": 3559,
+   "co2_air": 23.9,
+   "co2_truck": 2.4
+  },
+  {
+   "gate": "ATL",
+   "road_miles": 461,
+   "truck_h": 8.9,
+   "flight_h": 1.4,
+   "avg_t_day": 44.2,
+   "trucks": 5.9,
+   "air_usd": 39060,
+   "air_fuel_usd": 16314,
+   "truck_usd": 12687,
+   "co2_air": 70.7,
+   "co2_truck": 8.5
+  },
+  {
+   "gate": "MEM",
+   "road_miles": 492,
+   "truck_h": 9.5,
+   "flight_h": 1.4,
+   "avg_t_day": 13.4,
+   "trucks": 2.1,
+   "air_usd": 21762,
+   "air_fuel_usd": 9090,
+   "truck_usd": 4850,
+   "co2_air": 39.4,
+   "co2_truck": 3.3
+  },
+  {
+   "gate": "BWI",
+   "road_miles": 508,
+   "truck_h": 9.8,
+   "flight_h": 1.5,
+   "avg_t_day": 34.5,
+   "trucks": 4.7,
+   "air_usd": 32865,
+   "air_fuel_usd": 13737,
+   "truck_usd": 11083,
+   "co2_air": 59.5,
+   "co2_truck": 7.4
+  },
+  {
+   "gate": "CID",
+   "road_miles": 512,
+   "truck_h": 9.9,
+   "flight_h": 1.4,
+   "avg_t_day": 13.8,
+   "trucks": 2.0,
+   "air_usd": 23625,
+   "air_fuel_usd": 9873,
+   "truck_usd": 4788,
+   "co2_air": 42.8,
+   "co2_truck": 3.2
+  },
+  {
+   "gate": "ROC",
+   "road_miles": 522,
+   "truck_h": 10.0,
+   "flight_h": 1.5,
+   "avg_t_day": 16.4,
+   "trucks": 2.7,
+   "air_usd": 20894,
+   "air_fuel_usd": 8702,
+   "truck_usd": 6506,
+   "co2_air": 37.7,
+   "co2_truck": 4.4
+  }
+ ],
+ "by_hours": [
+  {
+   "max_truck_h": 4,
+   "air_usd": 1355659.0708212121,
+   "mix_usd": 1342606.8983093775,
+   "save_usd": 13052.172511834651,
+   "save_pct": 0.009627916629457611,
+   "co2_save_t": 25.401320663666866,
+   "co2_pct": 0.010348723123431491,
+   "block_h_saved": 4.660194769540993,
+   "truck_mi": 780.5431855627265,
+   "trucked": []
+  },
+  {
+   "max_truck_h": 5,
+   "air_usd": 1355659.0708212121,
+   "mix_usd": 1342606.8983093775,
+   "save_usd": 13052.172511834651,
+   "save_pct": 0.009627916629457611,
+   "co2_save_t": 25.401320663666866,
+   "co2_pct": 0.010348723123431491,
+   "block_h_saved": 4.660194769540993,
+   "truck_mi": 780.5431855627265,
+   "trucked": []
+  },
+  {
+   "max_truck_h": 6,
+   "air_usd": 1355659.0708212121,
+   "mix_usd": 1338347.3569080322,
+   "save_usd": 17311.713913179934,
+   "save_pct": 0.012769961331570712,
+   "co2_save_t": 35.80583123989254,
+   "co2_pct": 0.014587612928172455,
+   "block_h_saved": 6.038294379097863,
+   "truck_mi": 1814.6307636645315,
+   "trucked": [
+    "BNA"
+   ]
+  },
+  {
+   "max_truck_h": 7,
+   "air_usd": 1355659.0708212121,
+   "mix_usd": 1307126.951777025,
+   "save_usd": 48532.119044187246,
+   "save_pct": 0.0357996491070488,
+   "co2_save_t": 104.43417696254937,
+   "co2_pct": 0.04254740910202959,
+   "block_h_saved": 10.555704527702204,
+   "truck_mi": 6333.666197078573,
+   "trucked": [
+    "BNA",
+    "ORD",
+    "STL"
+   ]
+  },
+  {
+   "max_truck_h": 8,
+   "air_usd": 1355659.0708212121,
+   "mix_usd": 1297453.6209658259,
+   "save_usd": 58205.44985538628,
+   "save_pct": 0.04293516792546326,
+   "co2_save_t": 125.91118553648312,
+   "co2_pct": 0.05129733270616399,
+   "block_h_saved": 13.040421445185416,
+   "truck_mi": 7857.10500409932,
+   "trucked": [
+    "BNA",
+    "MKE",
+    "ORD",
+    "STL"
+   ]
+  },
+  {
+   "max_truck_h": 9,
+   "air_usd": 1355659.0708212121,
+   "mix_usd": 1271080.049828508,
+   "save_usd": 84579.0209927042,
+   "save_pct": 0.062389595447083224,
+   "co2_save_t": 188.08998240640858,
+   "co2_pct": 0.07662952552696267,
+   "block_h_saved": 18.147292210175635,
+   "truck_mi": 13288.089813582927,
+   "trucked": [
+    "ATL",
+    "BNA",
+    "MKE",
+    "ORD",
+    "STL"
+   ]
+  },
+  {
+   "max_truck_h": 10,
+   "air_usd": 1355659.0708212121,
+   "mix_usd": 1217765.8630751225,
+   "save_usd": 137893.20774608967,
+   "save_pct": 0.10171673004965665,
+   "co2_save_t": 308.2019181668529,
+   "co2_pct": 0.12556419248631412,
+   "block_h_saved": 27.589481328774326,
+   "truck_mi": 22158.430027218248,
+   "trucked": [
+    "ATL",
+    "BNA",
+    "BWI",
+    "CID",
+    "MEM",
+    "MKE",
+    "ORD",
+    "STL"
+   ]
+  },
+  {
+   "max_truck_h": 11,
+   "air_usd": 1355659.0708212121,
+   "mix_usd": 1202816.8779330896,
+   "save_usd": 152842.19288812252,
+   "save_pct": 0.11274382783831915,
+   "co2_save_t": 341.92010862840107,
+   "co2_pct": 0.13930128206247938,
+   "block_h_saved": 31.299467238247956,
+   "truck_mi": 24703.478790409557,
+   "trucked": [
+    "ATL",
+    "BNA",
+    "BWI",
+    "CID",
+    "MEM",
+    "MKE",
+    "ORD",
+    "ROC",
+    "STL"
+   ]
+  }
+ ],
+ "fuel_only": {
+  "air_usd": 566431.5452410381,
+  "mix_usd": 552886.8097739663,
+  "save_usd": 13544.735467071761,
+  "save_pct": 0.023912396088936028,
+  "co2_save_t": 125.91118553648312,
+  "co2_pct": 0.05129733270616399,
+  "block_h_saved": 13.040421445185416,
+  "truck_mi": 7857.10500409932
+ },
+ "sensitivity": {
+  "truck cost +50%": {
+   "air_usd": 1355659.0708212121,
+   "mix_usd": 1306630.7196106138,
+   "save_usd": 49028.35121059837,
+   "save_pct": 0.03616569406414161,
+   "co2_save_t": 125.91118553648312,
+   "co2_pct": 0.05129733270616399,
+   "block_h_saved": 13.040421445185416,
+   "truck_mi": 7857.10500409932
+  },
+  "8 t per truck": {
+   "air_usd": 1355659.0708212121,
+   "mix_usd": 1299465.314548053,
+   "save_usd": 56193.75627315906,
+   "save_pct": 0.04145124499415531,
+   "co2_save_t": 124.56113564166662,
+   "co2_pct": 0.05074731041601366,
+   "block_h_saved": 13.040421445185416,
+   "truck_mi": 8718.275201970537
+  },
+  "12 t per truck": {
+   "air_usd": 1355659.0708212121,
+   "mix_usd": 1295649.95082689,
+   "save_usd": 60009.11999432207,
+   "save_pct": 0.044265642657464466,
+   "co2_save_t": 127.12163065738423,
+   "co2_pct": 0.051790478774361604,
+   "block_h_saved": 13.040421445185416,
+   "truck_mi": 7084.985937774046
+  },
+  "trucks 45 mph": {
+   "air_usd": 1355659.0708212121,
+   "mix_usd": 1307126.951777025,
+   "save_usd": 48532.119044187246,
+   "save_pct": 0.0357996491070488,
+   "co2_save_t": 104.43417696254937,
+   "co2_pct": 0.04254740910202959,
+   "block_h_saved": 10.555704527702204,
+   "truck_mi": 6333.666197078573
+  },
+  "peak 1.0": {
+   "air_usd": 1129737.303308505,
+   "mix_usd": 1077335.193639638,
+   "save_usd": 52402.1096688672,
+   "save_pct": 0.04638433157460975,
+   "co2_save_t": 113.17335215563844,
+   "co2_pct": 0.05534724858826501,
+   "block_h_saved": 11.840289948563651,
+   "truck_mi": 7009.497523452064
+  },
+  "peak 1.5": {
+   "air_usd": 1625411.6782191982,
+   "mix_usd": 1562536.9747099427,
+   "save_usd": 62874.703509255545,
+   "save_pct": 0.03868232543901806,
+   "co2_save_t": 135.74796067184025,
+   "co2_pct": 0.046102976731326906,
+   "block_h_saved": 9.55829376214578,
+   "truck_mi": 8205.371431273059
+  },
+  "737 non-fuel cost doubled": {
+   "air_usd": 1469702.716996493,
+   "mix_usd": 1381699.4607215931,
+   "save_usd": 88003.25627489993,
+   "save_pct": 0.05987827011352653,
+   "co2_save_t": 141.7250644716337,
+   "co2_pct": 0.0569807453252974,
+   "block_h_saved": 12.812455416068474,
+   "truck_mi": 7857.10500409932
+  },
+  "jet fuel $3.50": {
+   "air_usd": 1670343.2626217888,
+   "mix_usd": 1594416.1834571538,
+   "save_usd": 75927.07916463492,
+   "save_pct": 0.045455973549687556,
+   "co2_save_t": 125.91118553648312,
+   "co2_pct": 0.05129733270616399,
+   "block_h_saved": 13.040421445185416,
+   "truck_mi": 7857.10500409932
+  }
+ },
+ "scale": [
+  {
+   "network": "CVG",
+   "gateways": 23,
+   "options": 33,
+   "milp_s": 0.0008484419998922021,
+   "cbc_s": 0.3066107160000229,
+   "cbc_same": true,
+   "sa_gap_mean": 0.0,
+   "sa_gap_max": 0.0,
+   "sa_s": 0.08707763059999252,
+   "save_pct": 0.04293516792546326
+  },
+  {
+   "network": "SDF",
+   "gateways": 91,
+   "options": 147,
+   "milp_s": 0.005477072999951815,
+   "cbc_s": 0.010356990000104815,
+   "cbc_same": true,
+   "sa_gap_mean": -4.440892098500626e-16,
+   "sa_gap_max": -4.440892098500626e-16,
+   "sa_s": 0.18201536999999918,
+   "save_pct": 0.07616119438759472
+  },
+  {
+   "network": "MEM",
+   "gateways": 112,
+   "options": 208,
+   "milp_s": 0.0059963250000691914,
+   "cbc_s": 0.010491296000054717,
+   "cbc_same": true,
+   "sa_gap_mean": 0.00014097550154184012,
+   "sa_gap_max": 0.00020595341117291,
+   "sa_s": 0.1933609949999891,
+   "save_pct": 0.04878821555409407
+  },
+  {
+   "network": "MEM, wide search",
+   "gateways": 112,
+   "options": 1196,
+   "milp_s": 0.035611180999922,
+   "cbc_s": 0.11154620300010265,
+   "cbc_same": true,
+   "sa_gap_mean": 0.0009331736094940535,
+   "sa_gap_max": 0.0022288000458179358,
+   "sa_s": 0.757556779399988,
+   "save_pct": null
+  }
+ ]
+}

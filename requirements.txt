@@ -1,0 +1,9 @@
+pandas
+numpy
+scipy
+networkx
+pulp>=2.9,<4
+highspy
+matplotlib
+pytest
+anthropic  # optional: plain-English questions
