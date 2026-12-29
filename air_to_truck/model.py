@@ -192,6 +192,40 @@ def anneal(opts, n, seed=0, iters=60000, t0=0.05, t1=1e-4):
     return sorted({id(o): o for o in best}.values(), key=lambda o: o.gates), time.perf_counter() - t
 
 
+def swarm(opts, n, seed=0, particles=40, iters=150, inertia=0.72, own=1.5, group=1.5):
+    """Swarm intelligence (particle swarm, random keys): a particle gives every shared option a priority.
+    Options enter the plan from high to low priority while their gateways are free and the priority is above zero."""
+    rng = np.random.default_rng(seed)
+    single = {o.gates[0]: o for o in opts if len(o.gates) == 1}
+    multi = [o for o in opts if len(o.gates) > 1]
+    if not multi:
+        return [single[g] for g in range(n)], 0.0
+    gain = np.array([single_cost(single, o.gates) - o.usd_day for o in multi])
+    mask = [sum(1 << g for g in o.gates) for o in multi]
+
+    def decode(x):
+        used, saved, taken = 0, 0.0, []
+        for i in np.argsort(-x):
+            if x[i] <= 0:
+                break
+            if not used & mask[i]:
+                used |= mask[i]; saved += gain[i]; taken.append(i)
+        return saved, taken
+    t = time.perf_counter()
+    x = rng.uniform(-0.2, 1, (particles, len(multi))) * rng.uniform(0, 1, (particles, 1)) + gain / gain.max()
+    v = rng.uniform(-0.1, 0.1, x.shape)
+    score = np.array([decode(p)[0] for p in x]); px, ps = x.copy(), score.copy()
+    for _ in range(iters):
+        lead = px[ps.argmax()]
+        v = inertia * v + own * rng.random(x.shape) * (px - x) + group * rng.random(x.shape) * (lead - x)
+        v = np.clip(v, -0.5, 0.5); x = np.clip(x + v, -1, 2)
+        score = np.array([decode(p)[0] for p in x])
+        up = score > ps; px[up], ps[up] = x[up], score[up]
+    plan = [multi[i] for i in decode(px[ps.argmax()])[1]]
+    free = set(range(n)) - {g for o in plan for g in o.gates}
+    return sorted(plan + [single[g] for g in free], key=lambda o: o.gates), time.perf_counter() - t
+
+
 def single_cost(single, gates):
     return sum(single[g].usd_day for g in gates)
 

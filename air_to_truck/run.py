@@ -89,8 +89,10 @@ def main():
         pl, tm = M.solve_milp(o, G); best = M.totals(pl)["usd_day"]
         cbc, tc = M.solve_milp(o, G, "CBC")
         g, ts = zip(*[(M.totals(a)["usd_day"] / best - 1, s) for a, s in (M.anneal(o, G, k) for k in range(5))])
+        w, tw = zip(*[(M.totals(a)["usd_day"] / best - 1, s) for a, s in (M.swarm(o, G, k) for k in range(5))])
         scale.append(dict(network=h, gateways=G, options=len(o), milp_s=tm, cbc_s=tc, cbc_same=bool(np.isclose(M.totals(cbc)["usd_day"], best)),
-                          sa_gap_mean=float(np.mean(g)), sa_gap_max=float(np.max(g)), sa_s=float(np.mean(ts)), save_pct=None if extra else compare(nt, q)[2]["save_pct"]))
+                          sa_gap_mean=float(np.mean(g)), sa_gap_max=float(np.max(g)), sa_s=float(np.mean(ts)),
+                          pso_gap_mean=float(np.mean(w)), pso_gap_max=float(np.max(w)), pso_s=float(np.mean(tw)), save_pct=None if extra else compare(nt, q)[2]["save_pct"]))
         print(scale[-1], flush=True)
     res["scale"] = scale
     json.dump(res, open("outputs/results.json", "w"), indent=1, default=float)

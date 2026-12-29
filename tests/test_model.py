@@ -30,16 +30,17 @@ def brute(opts, n):
 
 
 @pytest.mark.parametrize("seed", range(6))
-def test_milp_and_annealing_match_brute_force(seed):
+def test_milp_annealing_and_swarm_match_brute_force(seed):
     net = toy(seed); o = M.options(net, P)
     ref = brute(o, 6)
     assert M.totals(M.solve_milp(o, 6)[0])["usd_day"] == pytest.approx(ref)
     assert M.totals(M.anneal(o, 6, iters=8000)[0])["usd_day"] == pytest.approx(ref)
+    assert M.totals(M.swarm(o, 6)[0])["usd_day"] == pytest.approx(ref)
 
 
 def test_every_gateway_served_exactly_once():
     net = toy(3); o = M.options(net, P)
-    for plan in (M.solve_milp(o, 6)[0], M.anneal(o, 6, iters=3000)[0]):
+    for plan in (M.solve_milp(o, 6)[0], M.anneal(o, 6, iters=3000)[0], M.swarm(o, 6, iters=40)[0]):
         assert sorted(g for x in plan for g in x.gates) == list(range(6))
 
 

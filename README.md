@@ -1,6 +1,6 @@
 # Plane or truck? Express network design at DHL's Cincinnati hub
 
-**Salman Aboud** · December 2026 · Python, PuLP, HiGHS, CBC, simulated annealing, NetworkX, pandas · real US cargo flight data
+**Salman Aboud** · December 2026 · Python, PuLP, HiGHS, CBC, simulated annealing, particle swarm, NetworkX, pandas · real US cargo flight data
 
 ## The question
 Express carriers are taking planes out of short lanes. DHL calls it "air-to-truck" in its [March 2026 investor presentation](https://group.dhl.com/content/dam/deutschepostdhl/en/media-center/investors/documents/presentations/2026/DHL-Group-March-2026-Roadshow-Presentation.pdf). **Which lanes should move, how much does it save, and what does it cost in transit time?**
@@ -32,23 +32,23 @@ The four lanes stay the same if trucks cost 50% more, hold 8 or 12 tonnes, volum
 ## Method
 1. **Service network design as set partitioning.** Every gateway gets exactly one option: own plane, a plane shared with a neighbour, a direct truck, a truck shared by two gateways, or a feeder truck to a neighbour's plane. The option stays fixed for all nine months; the number of planes and trucks follows each month's volume with a 20% daily peak.
 2. **Exact solution:** MILP in PuLP with HiGHS, repeated with CBC.
-3. **Metaheuristic:** simulated annealing that forces a random option into the plan and repairs the gateways it displaces.
-4. **Scale test** on the UPS hub in Louisville and the FedEx hub in Memphis:
+3. **Two metaheuristics:** simulated annealing that forces a random option into the plan and repairs the gateways it displaces, and a particle swarm where every particle gives each shared option a priority and learns from the best plans found so far.
+4. **Scale test** on the UPS hub in Louisville and the FedEx hub in Memphis (average of 5 runs):
 
-| Network | Gateways | Options | HiGHS | Annealing | Annealing gap to optimum |
-|---|---|---|---|---|---|
-| Cincinnati (DHL partners) | 23 | 33 | 0.001 s | 0.09 s | 0% |
-| Louisville (UPS) | 91 | 147 | 0.005 s | 0.18 s | 0% |
-| Memphis (FedEx) | 112 | 208 | 0.006 s | 0.19 s | 0.01% |
-| Memphis, wider search | 112 | 1,196 | 0.04 s | 0.76 s | 0.09% |
+| Network | Gateways | Options | HiGHS | Annealing | Gap to optimum | Swarm | Gap to optimum |
+|---|---|---|---|---|---|---|---|
+| Cincinnati (DHL partners) | 23 | 33 | 0.001 s | 0.07 s | 0% | 0.02 s | 0% |
+| Louisville (UPS) | 91 | 147 | 0.005 s | 0.17 s | 0% | 0.08 s | 0% |
+| Memphis (FedEx) | 112 | 208 | 0.006 s | 0.16 s | 0.01% | 0.13 s | 0.02% |
+| Memphis, wider search | 112 | 1,196 | 0.03 s | 0.69 s | 0.09% | 1.08 s | 0.52% |
 
-**For this problem the exact solver wins:** it is faster and proves the optimum. The metaheuristic is a check here; it would earn its place with rules that don't fit a linear model or far more options.
+**For this problem the exact solver wins:** it is faster and proves the optimum. The swarm is quicker than annealing on small networks and falls behind as the options grow. Both are checks here; they would earn their place with rules that don't fit a linear model or far more options.
 
 5. **Ask in plain English:** `python -m air_to_truck.ask "What if trucks may drive 10 hours and volume drops 10%?"` Claude only turns the question into settings, inside fixed limits; the optimizer produces every number. Without an API key a small rule-based reader is used.
 
 ## Checks
 - With no peak margin, the model prices the all-plane network within 4% of the flights really flown.
-- Both solvers match brute force on small random networks (`pytest`, 12 tests).
+- The solver, the annealing and the swarm match brute force on small random networks (`pytest`, 12 tests).
 
 ## Limits
 - T-100 doesn't name the customer of each flight. These two airlines fly for DHL at Cincinnati, but some flights may be for others.
